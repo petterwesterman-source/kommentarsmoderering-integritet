@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integritetspolicy | Kommentarsmoderering Test</title>
+<style>
+:root { color-scheme: light; font: 1rem/1.65 system-ui, sans-serif; color: #172b3b; background: #f0f4f7; }
+main { max-width: 46rem; margin: 3rem auto; padding: clamp(1.3rem, 5vw, 3rem); background: white; border-radius: .75rem; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
+h2 { margin: 1.5rem 0 .25rem; font-size: 1.2rem; }
+p { margin: .55rem 0; }
+a { color: #15527c; overflow-wrap: anywhere; }
+@media (max-width: 48rem) { main { margin: 0; border-radius: 0; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Integritetspolicy</h1>
+<p>Kommentarsmoderering Test</p>
+<p>Petter Westerman ansvarar för testet av en prototyp för AI-baserad kommentarsgranskning på Petters testsida på Facebook. Syftet är att undersöka hur väl prototypen skiljer exempelvis hot och personangrepp från saklig kritik.</p>
+<h2>Vilka uppgifter används?</h2>
+<p>Testet hämtar kommentaren från Facebook och sparar kommentarstext, ID för sidan, inlägget och kommentaren, tidpunkten då händelsen togs emot samt AI:s förslag och motivering. Informationen granskas i läsläge under testet.</p>
+<h2>Vem tar emot uppgifterna?</h2>
+<p>Kommentarstexten skickas till OpenAI:s API för att ta fram ett modereringsförslag. Testet sparar resultatet lokalt. När en tillfällig Cloudflare-tunnel används förmedlar den webhookmeddelandet mellan Meta och testmottagaren.</p>
+<h2>Hur länge sparas testdata?</h2>
+<p>Testets lagringstid är 30 dagar från insamlingen. Den lokala mottagaren rensar gamla bedömningar och tar bort sin exportfil när uppgifter i databasen passerar gränsen. Om mottagaren är avstängd sker rensningen när den startas igen. Eventuella kopior av exporter behöver raderas separat inom samma tid.</p>
+<h2>Kontakt och rättigheter</h2>
+<p>Kontakta Petter Westerman på <a href="mailto:petter.westerman@lomediehus.se">petter.westerman@lomediehus.se</a> om du vill veta vilka uppgifter som finns om din kommentar, invända mot behandlingen eller begära rättelse eller radering. Du kan även lämna klagomål till <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
+</main>
+</body>
+</html>
