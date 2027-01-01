@@ -18,15 +18,15 @@ a { color: #15527c; overflow-wrap: anywhere; }
 <main>
 <h1>Integritetspolicy</h1>
 <p>Kommentarsmoderering Test</p>
-<p>Petter Westerman ansvarar för testet av en prototyp för AI-baserad kommentarsgranskning på Petters testsida på Facebook. Syftet är att undersöka hur väl prototypen skiljer exempelvis hot och personangrepp från saklig kritik.</p>
+<p>Petter Westerman ansvarar för testet av en prototyp för AI-baserad kommentarsgranskning på Petters testsida på Facebook. Syftet är att undersöka hur väl prototypen skiljer exempelvis hot och personangrepp från saklig kritik, och om den kan uppmärksamma frågor, möjliga tips och uppgifter som kan behöva kontrolleras.</p>
 <h2>Vilka uppgifter används?</h2>
-<p>Testet hämtar kommentaren från Facebook och sparar kommentarstext, ID för sidan, inlägget och kommentaren, tidpunkten då händelsen togs emot samt AI:s förslag och motivering. Informationen granskas i läsläge under testet.</p>
+<p>Testet hämtar kommentaren från Facebook och sparar kommentarstext, ID för sidan, inlägget och kommentaren, tidpunkterna för mottagning och bedömning samt AI:s förslag, uppföljningskategori och motiveringar. Informationen granskas i läsläge under testet.</p>
 <h2>Vem tar emot uppgifterna?</h2>
-<p>Kommentarstexten skickas till OpenAI:s API för att ta fram ett modereringsförslag. Testet sparar resultatet lokalt. När en tillfällig Cloudflare-tunnel används förmedlar den webhookmeddelandet mellan Meta och testmottagaren.</p>
+<p>Cloudflare Workers tar emot händelser från Meta. Testet sparar kommentarsuppgifter och bedömningar i databastjänsten Cloudflare D1. Kommentarstexten skickas till OpenAI:s API för att ta fram modererings- och uppföljningsförslag. Resultaten kan exporteras till en åtkomstskyddad rapport för granskning.</p>
 <h2>Hur länge sparas testdata?</h2>
-<p>Testets lagringstid är 30 dagar från insamlingen. Den lokala mottagaren rensar gamla bedömningar och tar bort sin exportfil när uppgifter i databasen passerar gränsen. Om mottagaren är avstängd sker rensningen när den startas igen. Eventuella kopior av exporter behöver raderas separat inom samma tid.</p>
+<p>Testdata rensas automatiskt ur den aktiva databasen 30 dagar efter insamlingen. Uppgifter kan finnas kvar i Cloudflares återställningshistorik upp till 30 dagar efter rensningen, beroende på abonnemang. Exporterade rapporter hanteras separat och raderas inom 30 dagar från det att kommentarerna samlades in.</p>
 <h2>Kontakt och rättigheter</h2>
-<p>Kontakta Petter Westerman på <a href="mailto:petter.westerman@lomediehus.se">petter.westerman@lomediehus.se</a> om du vill veta vilka uppgifter som finns om din kommentar, invända mot behandlingen eller begära rättelse eller radering. Du kan även lämna klagomål till <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
+<p>Kontakta Petter Westerman på <a href="mailto:petterwesterman@gmail.com">petterwesterman@gmail.com</a> om du vill veta vilka uppgifter som finns om din kommentar, invända mot behandlingen eller begära rättelse eller radering. Du kan även lämna klagomål till <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
 </main>
 </body>
 </html>
